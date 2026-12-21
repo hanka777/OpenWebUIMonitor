@@ -84,6 +84,7 @@ const DatabaseBackup: React.FC<DatabaseBackupProps> = ({
             if (result.success) {
               message.success("导入成功");
               onSuccess?.(result);
+              window.setTimeout(() => window.location.reload(), 500);
             } else {
               throw new Error(result.error || "导入失败");
             }

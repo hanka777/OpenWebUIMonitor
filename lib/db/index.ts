@@ -7,8 +7,8 @@ async function ensureModelPricesTableExists() {
     `CREATE TABLE IF NOT EXISTS model_prices (
       model_id TEXT PRIMARY KEY,
       model_name TEXT NOT NULL,
-      input_price DECIMAL(10, 6) DEFAULT 60,
-      output_price DECIMAL(10, 6) DEFAULT 60
+      input_price NUMERIC(40, 6) DEFAULT 60,
+      output_price NUMERIC(40, 6) DEFAULT 60
     );`
   );
 }
@@ -46,8 +46,8 @@ export async function updateModelPrice(
   const result = await query(
     `UPDATE model_prices 
     SET 
-      input_price = CAST($2 AS DECIMAL(10,6)),
-      output_price = CAST($3 AS DECIMAL(10,6))
+      input_price = CAST($2 AS NUMERIC(40,6)),
+      output_price = CAST($3 AS NUMERIC(40,6))
     WHERE model_id = $1
     RETURNING *;`,
     [modelId, input_price, output_price]

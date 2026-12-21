@@ -14,6 +14,7 @@ import {
 import type { ColumnsType } from "antd/es/table";
 import Image from "next/image";
 import Link from "next/link";
+import { useCurrency } from "@/app/components/CurrencyProvider";
 
 interface ModelResponse {
   id: string;
@@ -33,6 +34,7 @@ interface Model {
 }
 
 export default function ModelsPage() {
+  const { currency } = useCurrency();
   const [models, setModels] = useState<Model[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -265,7 +267,7 @@ export default function ModelsPage() {
       ),
     },
     {
-      title: "输入价格 ¥ / M tokens",
+      title: `输入价格 ${currency.symbol} / M tokens`,
       key: "input_price",
       width: 150,
       dataIndex: "input_price",
@@ -274,7 +276,7 @@ export default function ModelsPage() {
       render: (_, record) => renderPriceCell("input_price", record),
     },
     {
-      title: "输出价格 ¥ / M tokens",
+      title: `输出价格 ${currency.symbol} / M tokens`,
       key: "output_price",
       width: 150,
       dataIndex: "output_price",

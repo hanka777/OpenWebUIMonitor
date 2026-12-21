@@ -10,8 +10,25 @@ A monitoring dashboard for OpenWebUI that tracks usage and manages user balances
 
 - Set prices for each model in OpenWebUI;
 - Set balance for each user, deduct based on token consumption and model prices, with notifications at the end of each chat;
+- Add currencies with a manually configured exchange factor against USD, convert existing monetary data when switching currencies, and recharge user balances through the API;
 - View user data and visualizations;
 - One-click test for all model availability.
+
+## Currencies and balance recharge
+
+Manage currencies from **Settings → Currency settings**. The exchange factor is the number of units of a currency equal to 1 USD (for example, `5.00` means 1 USD = 5 units). CNY (¥) is the default currency for existing balances and prices, seeded with a starting factor of `7.2` units per USD that can be edited. Switching the active currency converts balances, model prices, and usage history using the configured factors.
+
+Recharge a user's balance with a positive amount in the active currency:
+
+```http
+POST /api/v1/users/{user_id}/balance/recharge
+Authorization: Bearer <API_KEY>
+Content-Type: application/json
+
+{"amount": 25.00}
+```
+
+The endpoint returns the updated user balance. Amounts with more than six decimal places, non-positive values, and unknown user IDs are rejected.
 
 ## Deployment
 

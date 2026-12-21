@@ -12,7 +12,8 @@ export async function middleware(request: NextRequest) {
   if (
     pathname.startsWith("/api/v1/inlet") ||
     pathname.startsWith("/api/v1/outlet") ||
-    pathname.startsWith("/api/v1/models/test")
+    pathname.startsWith("/api/v1/models/test") ||
+    /^\/api\/v1\/users\/[^/]+\/balance\/recharge$/.test(pathname)
   ) {
     // API 请求验证
     if (!API_KEY) {

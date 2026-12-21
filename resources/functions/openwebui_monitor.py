@@ -64,7 +64,10 @@ class Filter:
 
             self.outage = response_data.get("balance", 0) <= 0
             if self.outage:
-                raise Exception(f"余额不足: 当前余额 `{response_data['balance']:.4f}`")
+                currency_symbol = response_data.get("currencySymbol", "¥")
+                raise Exception(
+                    f"余额不足: 当前余额 `{currency_symbol}{response_data['balance']:.4f}`"
+                )
 
             return body
 
@@ -126,14 +129,15 @@ class Filter:
             output_tokens = result["outputTokens"]
             total_cost = result["totalCost"]
             new_balance = result["newBalance"]
+            currency_symbol = result.get("currencySymbol", "¥")
 
             # 构建状态栏显示的统计信息
             stats_array = []
 
             if self.valves.show_cost:
-                stats_array.append(f"费用: ¥{total_cost:.4f}")
+                stats_array.append(f"费用: {currency_symbol}{total_cost:.4f}")
             if self.valves.show_balance:
-                stats_array.append(f"余额: ¥{new_balance:.4f}")
+                stats_array.append(f"余额: {currency_symbol}{new_balance:.4f}")
             if self.valves.show_tokens:
                 stats_array.append(f"Token: {input_tokens}+{output_tokens}")
 

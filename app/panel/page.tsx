@@ -24,6 +24,7 @@ import type { SorterResult } from "antd/es/table/interface";
 import type { FilterValue } from "antd/es/table/interface";
 import Head from "next/head";
 import Link from "next/link";
+import { useCurrency } from "@/app/components/CurrencyProvider";
 
 interface ModelUsage {
   model_name: string;
@@ -116,6 +117,7 @@ const generateTimeMarks = (minTime: Date, maxTime: Date) => {
 };
 
 export default function PanelPage() {
+  const { currency } = useCurrency();
   const [loading, setLoading] = useState(true);
   const [tableLoading, setTableLoading] = useState(true);
   const [usageData, setUsageData] = useState<UsageData>({
@@ -365,7 +367,8 @@ export default function PanelPage() {
       align: "right",
       render: (value) => (
         <span className="font-mono font-medium text-blue-600">
-          ¥{Number(value).toFixed(4)}
+          {currency.symbol}
+          {Number(value).toFixed(4)}
         </span>
       ),
       sorter: true,
@@ -377,7 +380,8 @@ export default function PanelPage() {
       align: "right",
       render: (value) => (
         <span className="font-mono font-medium text-emerald-600">
-          ¥{Number(value).toFixed(4)}
+          {currency.symbol}
+          {Number(value).toFixed(4)}
         </span>
       ),
       sorter: true,
@@ -461,7 +465,7 @@ export default function PanelPage() {
                 <span class="font-mono text-sm font-medium text-gray-900">
                   ${
                     metric === "cost"
-                      ? `¥${params.value.toFixed(4)}`
+                      ? `${currency.symbol}${params.value.toFixed(4)}`
                       : `${params.value}次`
                   }
                 </span>
@@ -510,7 +514,7 @@ export default function PanelPage() {
                 `{name|${params.name}}`,
                 `{value|${
                   metric === "cost"
-                    ? `¥${params.value.toFixed(4)}`
+                    ? `${currency.symbol}${params.value.toFixed(4)}`
                     : `${params.value}次`
                 }}`,
                 `{per|${percentage}%}`,
@@ -584,7 +588,7 @@ export default function PanelPage() {
           style: {
             text:
               metric === "cost"
-                ? `总计\n¥${total.toFixed(2)}`
+                ? `总计\n${currency.symbol}${total.toFixed(2)}`
                 : `总计\n${total}次`,
             textAlign: "center",
             fontSize: 14,
@@ -679,7 +683,7 @@ export default function PanelPage() {
             position: "top",
             formatter: (params: any) => {
               return metric === "cost"
-                ? `¥${params.value.toFixed(2)}`
+                ? `${currency.symbol}${params.value.toFixed(2)}`
                 : `${params.value}`;
             },
             fontSize: 12,

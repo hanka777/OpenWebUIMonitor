@@ -5,6 +5,7 @@ import { Table, Input, message, Modal } from "antd";
 import type { ColumnsType } from "antd/es/table";
 import { ArrowLeftOutlined } from "@ant-design/icons";
 import Link from "next/link";
+import { useCurrency } from "@/app/components/CurrencyProvider";
 
 interface User {
   id: string;
@@ -15,6 +16,7 @@ interface User {
 }
 
 export default function UsersPage() {
+  const { currency } = useCurrency();
   const [users, setUsers] = useState<User[]>([]);
   const [loading, setLoading] = useState(false);
   const [total, setTotal] = useState(0);
@@ -119,7 +121,8 @@ export default function UsersPage() {
             className="cursor-pointer font-medium text-blue-600"
             onClick={() => setEditingKey(record.id)}
           >
-            ￥{Number(balance).toFixed(2)}
+            {currency.symbol}
+            {Number(balance).toFixed(2)}
           </div>
         );
       },

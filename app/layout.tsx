@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import Header from "./components/Header";
+import CurrencyProvider from "./components/CurrencyProvider";
 
 const geistSans = localFont({
   src: "./fonts/GeistVF.woff",
@@ -27,8 +28,10 @@ export default function RootLayout({
   return (
     <html lang="zh-CN">
       <body>
-        <Header />
-        {children}
+        <CurrencyProvider>
+          <Header />
+          {children}
+        </CurrencyProvider>
       </body>
     </html>
   );
